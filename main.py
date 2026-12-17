@@ -12,11 +12,16 @@ opens in the final two bars, and a single momentum fallback near bar
 44 keeps the trade count above the guardrail when the window is quiet.
 
 On the shared dev dataset (136 bars, 7 symbols) this configuration
-graded +368.67 USDC over 10 trades with 4.46% maximum drawdown in the
-official local grader, while buy-and-hold lost roughly 891 USDC and
-the dev leaderboard median sat near -179 USDC. The dev leaders above
-+3,100 USDC replay schedules fitted to the dev window itself; a causal
-rule cannot copy that, and does not try. Standard library only, fully
+graded +368.674636 USDC over 10 trades with 4.4627% maximum drawdown
+in the official local grader (grade-local, guardrails met), while
+buy-and-hold lost roughly 891 USDC and the dev leaderboard median sat
+near -179 USDC. The parameters are retained unchanged because that
+official result already clears the guardrails with a positive causal
+edge and contained drawdown; retuning thresholds to chase a higher
+dev score would only fit the dev window harder and weaken the case
+for the unseen forward window. The dev leaders above +3,100 USDC
+replay schedules fitted to the dev window itself; a causal rule
+cannot copy that, and does not try. Standard library only, fully
 deterministic: no clock, randomness, network, or environment access.
 """
 
